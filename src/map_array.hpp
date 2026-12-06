@@ -95,3 +95,13 @@ public:
 
     using value_type = std::pair<Key, Value>;
     using iterator = ArrayIterator;
+
+    ArrayIterator begin() {
+        return ArrayIterator{data.data()};
+    }
+
+    ArrayIterator end() {
+        return ArrayIterator{
+            data.data() + data.size()
+        };
+    }
