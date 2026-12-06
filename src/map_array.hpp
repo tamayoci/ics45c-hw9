@@ -54,3 +54,25 @@ public:
             ptr -= d;
             return *this;
         }
+
+        friend ArrayIterator operator+(ArrayIterator it, difference_type d) {
+            it += d;
+            return it;
+        }
+
+        friend ArrayIterator operator+(difference_type d, ArrayIterator it) {
+            it += d;
+            return it;
+        }
+
+        friend ArrayIterator operator-(ArrayIterator it, difference_type d) {
+            it -= d;
+            return it;
+        }
+
+        friend difference_type operator-(ArrayIterator lhs,
+                                         ArrayIterator rhs) {
+            return lhs.ptr - rhs.ptr;
+        }
+
+        
