@@ -75,4 +75,18 @@ public:
             return lhs.ptr - rhs.ptr;
         }
 
+        auto operator<=>(const ArrayIterator& other) const = default;
+
+        std::pair<Key, Value>& operator*() const {
+            return *ptr;
+        }
+
+        std::pair<Key, Value>* operator->() const {
+            return ptr;
+        }
+
+        std::pair<Key, Value>& operator[](difference_type d) const {
+            return ptr[d];
+        }
+
         
