@@ -33,3 +33,20 @@ public:
             ptr = ptr->next;
             return *this;
         }
+
+        ListIterator operator++(int) {
+            ListIterator temp = *this;
+            ++(*this);
+            return temp;
+        }
+
+        T& operator*() const {
+            return ptr->data;
+        }
+
+        T* operator->() const {
+            return &ptr->data;
+        }
+
+        bool operator==(const ListIterator& other) const = default;
+
