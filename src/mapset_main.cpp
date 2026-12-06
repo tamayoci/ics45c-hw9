@@ -8,7 +8,11 @@
 
 using namespace std;
 
-string to_lowercase(const string& str);
+string to_lowercase(const string& str) {
+    auto lower_view = views::transform(str, ::tolower);
+    return {lower_view.begin(), lower_view.end()};
+}
+
 SetList<string> load_stopwords(istream& stopwords);
 MapArray<string, int> count_words(istream& document, SetList<string>& stopwords);
 void output_word_counts(MapArray<string, int>& word_counts, ostream& output);
