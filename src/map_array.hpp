@@ -105,3 +105,24 @@ public:
             data.data() + data.size()
         };
     }
+
+    Value& operator[](const Key& key) {
+        auto it =
+            std::ranges::lower_bound(
+                data,
+                key,
+                {},
+                &std::pair<Key, Value>::first
+            );
+        if (it != data.end() && it->first == key) {
+            return it->second;
+        }
+        it = data.insert(it, {key, Value{}});
+        return it->second;
+    }
+
+private:
+    std::vector<std::pair<Key, Value>> data;
+};
+
+#endif
