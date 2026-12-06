@@ -18,4 +18,17 @@ public:
         using pointer = std::pair<Key, Value>*;
         using reference = std::pair<Key, Value>&;
 
-        
+        explicit ArrayIterator(std::pair<Key, Value>* ptr = nullptr)
+            : ptr{ptr}
+        {
+        }
+
+        ArrayIterator& operator++() {
+            ++ptr;
+            return *this;
+        }
+
+        ArrayIterator& operator--() {
+            --ptr;
+            return *this;
+        }
