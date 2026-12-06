@@ -44,3 +44,13 @@ public:
             --(*this);
             return temp;
         }
+
+        ArrayIterator& operator+=(difference_type d) {
+            ptr += d;
+            return *this;
+        }
+
+        ArrayIterator& operator-=(difference_type d) {
+            ptr -= d;
+            return *this;
+        }
