@@ -32,3 +32,15 @@ public:
             --ptr;
             return *this;
         }
+
+        ArrayIterator operator++(int) {
+            ArrayIterator temp = *this;
+            ++(*this);
+            return temp;
+        }
+
+        ArrayIterator operator--(int) {
+            ArrayIterator temp = *this;
+            --(*this);
+            return temp;
+        }
