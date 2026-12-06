@@ -65,5 +65,30 @@ public:
                               std::bind_front(&SetList::insert, this));
     }
 
+    ListIterator begin() {
+        return ListIterator{head};
+    }
 
+    ListIterator end() {
+        return ListIterator{};
+    }
 
+    bool contains(const T& value) {
+        return std::ranges::find(*this, value) != end();
+    }
+
+    ListIterator insert(T value) {
+        if (contains(value)) {
+            return std::ranges::find(*this, value);
+        }
+        head = std::make_shared<ListNode>(
+            ListNode{std::move(value), head}
+        );
+        return begin();
+    }
+
+private:
+    std::shared_ptr<ListNode> head = nullptr;
+};
+
+#endif
