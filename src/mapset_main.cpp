@@ -38,7 +38,12 @@ MapArray<string, int> count_words(istream& document,
     return result;
 }
 
-void output_word_counts(MapArray<string, int>& word_counts, ostream& output);
+void output_word_counts(MapArray<string, int>& word_counts,
+                        ostream& output) {
+    for (const auto& [word, count] : word_counts) {
+        output << word << ' ' << count << '\n';
+    }
+}
 
 int main() {
     ifstream stopwords_file{"stopwords.txt"};
