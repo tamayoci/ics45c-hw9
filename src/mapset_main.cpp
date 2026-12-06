@@ -1,0 +1,24 @@
+#include <algorithm>
+#include <fstream>
+#include <iterator>
+#include <ranges>
+
+#include "map_array.hpp"
+#include "set_list.hpp"
+
+using namespace std;
+
+string to_lowercase(const string& str);
+SetList<string> load_stopwords(istream& stopwords);
+MapArray<string, int> count_words(istream& document, SetList<string>& stopwords);
+void output_word_counts(MapArray<string, int>& word_counts, ostream& output);
+
+int main() {
+    ifstream stopwords_file{"stopwords.txt"};
+    ifstream document{"sample_doc.txt"};
+    ofstream output{"frequency.txt"};
+
+    auto stopwords = load_stopwords(stopwords_file);
+    auto word_counts = count_words(document, stopwords);
+    output_word_counts(word_counts, output);
+}
