@@ -89,4 +89,9 @@ public:
             return ptr[d];
         }
 
-        
+    private:
+        std::pair<Key, Value>* ptr;
+    };
+
+    using value_type = std::pair<Key, Value>;
+    using iterator = ArrayIterator;
