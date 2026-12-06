@@ -24,4 +24,12 @@ public:
         using pointer = T*;
         using reference = T&;
 
-        
+        explicit ListIterator(std::shared_ptr<ListNode> ptr = nullptr)
+            : ptr{ptr}
+        {
+        }
+
+        ListIterator& operator++() {
+            ptr = ptr->next;
+            return *this;
+        }
