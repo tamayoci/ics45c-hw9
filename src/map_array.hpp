@@ -1,0 +1,21 @@
+#ifndef MAP_ARRAY_HPP
+#define MAP_ARRAY_HPP
+
+#include <algorithm>
+#include <iterator>
+#include <ranges>
+#include <utility>
+#include <vector>
+
+template<typename Key, typename Value>
+class MapArray {
+public:
+    class ArrayIterator {
+    public:
+        using iterator_category = std::random_access_iterator_tag;
+        using value_type = std::pair<Key, Value>;
+        using difference_type = std::ptrdiff_t;
+        using pointer = std::pair<Key, Value>*;
+        using reference = std::pair<Key, Value>&;
+
+        
