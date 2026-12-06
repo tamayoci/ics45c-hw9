@@ -13,7 +13,13 @@ string to_lowercase(const string& str) {
     return {lower_view.begin(), lower_view.end()};
 }
 
-SetList<string> load_stopwords(istream& stopwords);
+SetList<string> load_stopwords(istream& stopwords) {
+    return SetList<string>{
+        ranges::istream_view<string>(stopwords)
+        | views::transform(to_lowercase)
+    };
+}
+
 MapArray<string, int> count_words(istream& document, SetList<string>& stopwords);
 void output_word_counts(MapArray<string, int>& word_counts, ostream& output);
 
