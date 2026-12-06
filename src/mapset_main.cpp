@@ -20,7 +20,24 @@ SetList<string> load_stopwords(istream& stopwords) {
     };
 }
 
-MapArray<string, int> count_words(istream& document, SetList<string>& stopwords);
+MapArray<string, int> count_words(istream& document,
+                                  SetList<string>& stopwords) {
+    auto words_view =
+        ranges::istream_view<string>(document)
+        | views::transform(to_lowercase)
+        | views::filter([&](const string& s) {
+              return !stopwords.contains(s);
+          });
+
+    MapArray<string, int> result;
+
+    for (const string& s : words_view) {
+        ++result[s];
+    }
+
+    return result;
+}
+
 void output_word_counts(MapArray<string, int>& word_counts, ostream& output);
 
 int main() {
